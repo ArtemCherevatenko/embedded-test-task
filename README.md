@@ -1,0 +1,21 @@
+# Embedded Test Task
+
+Репозиторій містить рішення трьох практичних задач:
+- `task1_gps_uart/gps_parser.py` — зчитування NMEA `$GPGGA` з UART-порту та вивід координат і кількості супутників;
+- `task2_video_stream/mjpeg_server.py` — HTTP MJPEG відеострімінг (Варіант C);
+- `task3_ros2_gps` — ROS2-нода `gps_node` для зчитування GPS з UART та публікації у топік `/gps_position`.
+
+## Інструкції запуску
+
+### Завдання 1. UART + Парсинг GPS
+pip3 install pyserial
+python3 task1_gps_uart/gps_parser.py --port /dev/ttyUSB0 --baudrate 9600
+
+### Завдання 2. Стрімінг відео (HTTP MJPEG)
+pip3 install pillow
+python3 task2_video_stream/mjpeg_server.py --host 0.0.0.0 --port 8080 --fps 20
+
+### Завдання 3. ROS2-нода з UART
+colcon build --packages-select gps_uart_node
+source install/setup.bash
+ros2 run gps_uart_node gps_node --ros-args -p port:=/dev/ttyUSB0
