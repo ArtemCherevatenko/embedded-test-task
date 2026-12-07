@@ -8,14 +8,17 @@
 ## Інструкції запуску
 
 ### Завдання 1. UART + Парсинг GPS
-pip3 install pyserial
-python3 task1_gps_uart/gps_parser.py --port /dev/ttyUSB0 --baudrate 9600
+- Встановлення залежності: `pip3 install pyserial`
+- Запуск скрипта: `python3 task1_gps_uart/gps_parser.py --port /dev/ttyUSB0 --baudrate 9600`
+- Перевірка парсингу на тестовому NMEA-рядку без фізичного UART: `python3 task1_gps_uart/gps_parser.py --test-sample`
 
 ### Завдання 2. Стрімінг відео (HTTP MJPEG)
-pip3 install pillow
-python3 task2_video_stream/mjpeg_server.py --host 0.0.0.0 --port 8080 --fps 20
+- Встановлення залежності: `pip3 install pillow`
+- Запуск сервера: `python3 task2_video_stream/mjpeg_server.py --host 0.0.0.0 --port 8080 --fps 20`
+- Перевірка у браузері: `http://localhost:8080`
 
 ### Завдання 3. ROS2-нода з UART
-colcon build --packages-select gps_uart_node
-source install/setup.bash
-ros2 run gps_uart_node gps_node --ros-args -p port:=/dev/ttyUSB0
+- Збірка пакета: `colcon build --packages-select gps_uart_node`
+- Активація середовища: `source install/setup.bash`
+- Запуск ноди: `ros2 run gps_uart_node gps_node --ros-args -p port:=/dev/ttyUSB0`
+- Перевірка топіка: `ros2 topic echo /gps_position`
